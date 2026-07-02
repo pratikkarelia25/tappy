@@ -1,7 +1,36 @@
-package tappy
+package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
 
-func main(){
-	fmt.Println("Hello World!")
+	"github.com/pratikkarelia25/tappy/internal/corpus"
+	"github.com/pratikkarelia25/tappy/internal/display"
+	"github.com/pratikkarelia25/tappy/internal/session"
+	"github.com/pratikkarelia25/tappy/internal/stats"
+	"github.com/pratikkarelia25/tappy/internal/terminal"
+)
+
+func main() {
+	para, err := corpus.Load("data/test_data.txt")
+	if err != nil {
+		fmt.Println(err.Error())
+	}
+
+	oldState, err := terminal.EnableRawMode()
+
+	if err != nil {
+		fmt.Println(err.Error())
+	}
+
+	defer terminal.Restore(oldState)
+	done := make(chan bool, 1)
+	char := make(chan byte, 1)
+
+	session.StartTimer(10*time.Second, done)
+
+	go terminal.ReadInput(done, char)
+
+	total, wrong := session.Run(para, char, done)
+	display.PrintResults(total, wrong, stats.CalculateWPM(total, 10), stats.CalculateAccuracy(total, wrong))
 }

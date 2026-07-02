@@ -1,0 +1,25 @@
+# Binaries
+/tappy
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Coverage output
+*.out
+
+# Go workspace files
+go.work
+go.work.sum
+
+# OS files
+.DS_Store
+
+# Editor/IDE
+.idea/
+.vscode/
