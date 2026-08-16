@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-// Load reads a single paragraph from the file at path.
+// Load reads a single passage from the file at path.
 func Load(path string) (string, error) {
 	file, err := os.Open(path)
 	if err != nil {
@@ -15,10 +15,10 @@ func Load(path string) (string, error) {
 	defer file.Close()
 
 	reader := bufio.NewReader(file)
-	para, err := reader.ReadString('\n')
+	passage, err := reader.ReadString('\n')
 	if err != nil && err != io.EOF {
 		return "", err
 	}
 
-	return para, nil
+	return passage, nil
 }

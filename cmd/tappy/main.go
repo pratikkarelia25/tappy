@@ -9,13 +9,16 @@ import (
 	"github.com/pratikkarelia25/tappy/internal/session"
 	"github.com/pratikkarelia25/tappy/internal/stats"
 	"github.com/pratikkarelia25/tappy/internal/terminal"
+	"github.com/pratikkarelia25/tappy/internal/typing"
 )
 
 func main() {
-	para, err := corpus.Load("data/test_data.txt")
+	rawPassage, err := corpus.Load("data/test_data.txt")
 	if err != nil {
 		fmt.Println(err.Error())
 	}
+
+	passage := typing.Convert(rawPassage)
 
 	oldState, err := terminal.EnableRawMode()
 
@@ -31,6 +34,6 @@ func main() {
 
 	go terminal.ReadInput(done, char)
 
-	total, wrong := session.Run(para, char, done)
+	total, wrong := session.Run(passage, char, done)
 	display.PrintResults(total, wrong, stats.CalculateWPM(total, 10), stats.CalculateAccuracy(total, wrong))
 }

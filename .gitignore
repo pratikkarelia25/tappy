@@ -23,3 +23,7 @@ go.work.sum
 # Editor/IDE
 .idea/
 .vscode/
+
+# local files
+plan.md
+data/test_data.txt
